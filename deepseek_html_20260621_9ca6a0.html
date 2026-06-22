@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITAM Roadmap · daily progress</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- reset & base ----- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --bg: #f6f8fa;
+            --surface: #ffffff;
+            --surface-2: #f1f3f5;
+            --border: #e2e6eb;
+            --text: #1a1e24;
+            --text-secondary: #5b6778;
+            --text-muted: #8a94a6;
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --primary-dark: #1d4ed8;
+            --green: #16a34a;
+            --green-light: #dcfce7;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --sidebar-width: 240px;
+            --header-height: 64px;
+            --transition: 0.2s ease;
+        }
+        html {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            background: var(--bg);
+        }
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: var(--bg);
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: inherit;
+        }
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+            font-size: inherit;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 0.75rem;
+            background: var(--surface);
+            color: var(--text);
+            outline: none;
+            transition: border var(--transition);
+        }
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* ----- sidebar ----- */
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 1.25rem 1rem;
+            flex-shrink: 0;
+            overflow-y: auto;
+            z-index: 10;
+        }
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-weight: 700;
+            font-size: 1.125rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+        .sidebar-brand i {
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+        .sidebar-nav .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .sidebar-nav .nav-item i {
+            width: 1.25rem;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+        .sidebar-nav .nav-item:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+        .sidebar-nav .nav-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .sidebar-nav .nav-item .badge {
+            margin-left: auto;
+            background: var(--surface-2);
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .sidebar-nav .nav-item.active .badge {
+            background: var(--primary);
+            color: #fff;
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        .sidebar-footer .streak {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .sidebar-footer .streak i {
+            color: var(--amber);
+        }
+
+        /* ----- main ----- */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 1.5rem 2rem 2.5rem;
+        }
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .main-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .main-header .sub {
+            color: var(--text-secondary);
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+        .main-header .actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .main-header .actions .btn {
+            padding: 0.45rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            background: var(--surface-2);
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+        .main-header .actions .btn:hover {
+            background: var(--border);
+            color: var(--text);
+        }
+        .main-header .actions .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .main-header .actions .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        .main-header .date-display {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: var(--surface-2);
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ----- page sections (shown/hidden) ----- */
+        .page {
+            display: none;
+            animation: fadeUp 0.25s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ----- dashboard ----- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.25rem 1rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .stat-card .label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 0.15rem;
+            line-height: 1.2;
+        }
+        .stat-card .change {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            color: var(--text-secondary);
+        }
+        .stat-card .change i {
+            margin-right: 0.2rem;
+        }
+        .stat-card .change.up {
+            color: var(--green);
+        }
+        .stat-card .change.down {
+            color: var(--red);
+        }
+
+        .progress-section {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        .progress-section .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .progress-section .heading h3 {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .progress-section .heading .pct {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .progress-bar-track {
+            width: 100%;
+            height: 8px;
+            background: var(--surface-2);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 0.25rem;
+        }
+        .progress-bar-track .fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        .progress-phase-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .progress-phase-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface-2);
+        }
+        .progress-phase-item .mini-bar {
+            flex: 1;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .progress-phase-item .mini-bar .fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 8px;
+            transition: width 0.4s ease;
+        }
+        .progress-phase-item .phase-label {
+            font-weight: 500;
+            min-width: 60px;
+            color: var(--text-secondary);
+        }
+        .progress-phase-item .phase-pct {
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            min-width: 32px;
+            text-align: right;
+        }
+
+        /* ----- recent activity / daily log ----- */
+        .activity-feed {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .activity-feed .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .activity-feed .heading h3 {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .activity-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--surface-2);
+        }
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        .activity-item .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        .activity-item .dot.green {
+            background: var(--green);
+        }
+        .activity-item .dot.amber {
+            background: var(--amber);
+        }
+        .activity-item .dot.blue {
+            background: var(--primary);
+        }
+        .activity-item .content {
+            flex: 1;
+        }
+        .activity-item .content .title {
+            font-weight: 500;
+        }
+        .activity-item .content .desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .activity-item .time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* ----- phase detail (checklist) ----- */
+        .phase-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .phase-detail-header h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .phase-detail-header .meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .checklist-group {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .checklist-group .group-header {
+            padding: 0.75rem 1.25rem;
+            background: var(--surface-2);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .checklist-group .group-header .count {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.7rem 1.25rem;
+            border-bottom: 1px solid var(--surface-2);
+            transition: background var(--transition);
+            cursor: pointer;
+        }
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        .checklist-item:hover {
+            background: #fafbfc;
+        }
+        .checklist-item .checkbox {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid var(--border);
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            background: var(--surface);
+        }
+        .checklist-item .checkbox.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .checklist-item .checkbox.checked i {
+            font-size: 0.6rem;
+        }
+        .checklist-item .text {
+            flex: 1;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .checklist-item .text .label {
+            font-weight: 500;
+        }
+        .checklist-item .text .desc {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 0.1rem;
+        }
+        .checklist-item .text .desc i {
+            color: var(--text-muted);
+            margin-right: 0.2rem;
+        }
+        .checklist-item .test-badge {
+            background: var(--amber-light);
+            color: var(--amber);
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 0.5rem;
+        }
+        .checklist-item .test-badge.done {
+            background: var(--green-light);
+            color: var(--green);
+        }
+        .checklist-item .status-icon {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .checklist-item .status-icon.done {
+            color: var(--green);
+        }
+
+        /* ----- daily log ----- */
+        .log-form {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+        .log-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .log-form .form-row .full {
+            grid-column: 1 / -1;
+        }
+        .log-form label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.25rem;
+            color: var(--text-secondary);
+        }
+        .log-form .actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        .log-form .actions .btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            background: var(--surface-2);
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+        .log-form .actions .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .log-form .actions .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .log-entries {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .log-entry {
+            display: flex;
+            gap: 1rem;
+            padding: 0.9rem 1.25rem;
+            border-bottom: 1px solid var(--surface-2);
+            align-items: flex-start;
+        }
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        .log-entry .date-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--surface-2);
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            flex-shrink: 0;
+            min-width: 70px;
+            text-align: center;
+        }
+        .log-entry .entry-content {
+            flex: 1;
+        }
+        .log-entry .entry-content .entry-title {
+            font-weight: 500;
+        }
+        .log-entry .entry-content .entry-note {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.1rem;
+        }
+        .log-entry .entry-content .entry-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-top: 0.3rem;
+        }
+        .log-entry .entry-content .entry-tags span {
+            font-size: 0.65rem;
+            background: var(--surface-2);
+            padding: 0.1rem 0.5rem;
+            border-radius: 12px;
+            color: var(--text-secondary);
+        }
+        .log-entry .entry-time {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* ----- reports / analytics ----- */
+        .chart-placeholder {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .chart-placeholder i {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.4;
+        }
+        .chart-placeholder p {
+            font-size: 0.9rem;
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        .insight-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--border);
+        }
+        .insight-card .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .insight-card .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 0.15rem;
+        }
+
+        /* ----- responsiveness ----- */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .main {
+                padding: 1rem 1.25rem 2rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .log-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .main-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .main-header .actions {
+                flex-wrap: wrap;
+            }
+            .progress-phase-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .progress-phase-list {
+                grid-template-columns: 1fr;
+            }
+            .checklist-item {
+                flex-wrap: wrap;
+            }
+            .checklist-item .test-badge {
+                margin-left: 0;
+            }
+        }
+
+        /* ----- toggle for mobile sidebar (simple) ----- */
+        .menu-toggle {
+            display: none;
+            background: var(--surface-2);
+            padding: 0.4rem 0.7rem;
+            border-radius: var(--radius-sm);
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .sidebar.open {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 100;
+                border-right: none;
+                border-radius: 0;
+                padding: 1.5rem;
+                background: var(--surface);
+                box-shadow: var(--shadow-md);
+            }
+            .sidebar.open .sidebar-footer {
+                margin-top: 1rem;
+            }
+            .sidebar-overlay {
+                display: none;
+            }
+            .sidebar-overlay.open {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.2);
+                z-index: 99;
+            }
+        }
+
+        /* helpers */
+        .text-center {
+            text-align: center;
+        }
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+        .flex {
+            display: flex;
+        }
+        .gap-1 {
+            gap: 0.5rem;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .text-muted {
+            color: var(--text-muted);
+        }
+        .text-sm {
+            font-size: 0.8rem;
+        }
+        .fw-600 {
+            font-weight: 600;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 500;
+            padding: 0.1rem 0.5rem;
+            border-radius: 12px;
+            background: var(--surface-2);
+            color: var(--text-secondary);
+        }
+        .tag.phase {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-diagram-project"></i>
+            <span>ITAM Roadmap</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-item active" data-page="dashboard">
+                <i class="fas fa-th-large"></i> Dashboard
+                <span class="badge" id="overallBadge">0%</span>
+            </div>
+            <div class="nav-item" data-page="phases">
+                <i class="fas fa-list-check"></i> Phases
+                <span class="badge" id="phaseBadge">0/9</span>
+            </div>
+            <div class="nav-item" data-page="daily">
+                <i class="fas fa-calendar-day"></i> Daily Log
+                <span class="badge" id="logBadge">0</span>
+            </div>
+            <div class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-line"></i> Analytics
+                <span class="badge">📈</span>
+            </div>
+            <div class="nav-item" data-page="tests">
+                <i class="fas fa-flask"></i> Test Readiness
+                <span class="badge" id="testBadge">0/9</span>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="streak">
+                <i class="fas fa-fire"></i>
+                <span id="streakDisplay">0-day streak</span>
+            </div>
+            <div style="margin-top:0.3rem;">v1.0 · daily tracker</div>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main">
+
+        <!-- header -->
+        <header class="main-header">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="sub" id="pageSub">Overview of your ITAM mastery progress</div>
+            </div>
+            <div class="actions">
+                <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                <span class="date-display"><i class="far fa-calendar-alt"></i> <span id="todayDisplay"></span></span>
+                <button class="btn btn-primary" id="quickLogBtn"><i class="fas fa-plus"></i> Log today</button>
+            </div>
+        </header>
+
+        <!-- ===== PAGE: DASHBOARD ===== -->
+        <section class="page active" id="page-dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="label">Total Items</div>
+                    <div class="value" id="totalItems">0</div>
+                    <div class="change up"><i class="fas fa-arrow-up"></i> across 9 phases</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Completed</div>
+                    <div class="value" id="completedItems">0</div>
+                    <div class="change" id="completionChange">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Progress</div>
+                    <div class="value" id="progressPct">0%</div>
+                    <div class="change" id="progressChange">Keep going!</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Tests Passed</div>
+                    <div class="value" id="testsPassed">0</div>
+                    <div class="change" id="testChange">of 9</div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="heading">
+                    <h3>Overall Progress</h3>
+                    <span class="pct" id="overallPct">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="fill" id="overallFill" style="width:0%;"></div>
+                </div>
+                <div class="progress-phase-list" id="phaseProgressList">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+
+            <div class="activity-feed">
+                <div class="heading">
+                    <h3>Recent Activity</h3>
+                    <span class="text-muted text-sm" id="activityCount">0 entries</span>
+                </div>
+                <div id="activityFeed">
+                    <div class="text-muted text-sm" style="padding:0.5rem 0;">No activity logged yet. Start your first daily log!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE: PHASES ===== -->
+        <section class="page" id="page-phases">
+            <div class="phase-detail-header">
+                <h2>All Phases</h2>
+                <div class="meta"><span id="phaseProgressText">0 / 0</span> items done</div>
+            </div>
+            <div id="phaseContainer">
+                <!-- rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ===== PAGE: DAILY LOG ===== -->
+        <section class="page" id="page-daily">
+            <h2 style="font-weight:700;font-size:1.3rem;margin-bottom:0.25rem;">Daily Log</h2>
+            <p class="text-muted" style="margin-bottom:1.25rem;">Track what you worked on each day.</p>
+
+            <div class="log-form">
+                <div class="form-row">
+                    <div>
+                        <label for="logDate">Date</label>
+                        <input type="date" id="logDate" />
+                    </div>
+                    <div>
+                        <label for="logPhase">Phase focus</label>
+                        <select id="logPhase">
+                            <option value="">— select —</option>
+                            <option value="0">Phase 0 — Foundations</option>
+                            <option value="1">Phase 1 — Backend layered</option>
+                            <option value="2">Phase 2 — Auth &amp; RBAC</option>
+                            <option value="3">Phase 3 — Core entities</option>
+                            <option value="4">Phase 4 — Movement lifecycle</option>
+                            <option value="5">Phase 5 — Frontend</option>
+                            <option value="6">Phase 6 — Dashboard</option>
+                            <option value="7">Phase 7 — Health agents</option>
+                            <option value="8">Phase 8 — Validation</option>
+                            <option value="9">Phase 9 — Pitch</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="full">
+                        <label for="logNote">What did you work on?</label>
+                        <textarea id="logNote" placeholder="e.g. Reviewed JWT flow, traced assignment.routes, practiced the test for Phase 2..."></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="logTime">Time spent (min)</label>
+                        <input type="number" id="logTime" placeholder="45" min="1" />
+                    </div>
+                    <div>
+                        <label for="logTags">Tags (comma-separated)</label>
+                        <input id="logTags" placeholder="auth, backend, testing" />
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" id="saveLogBtn"><i class="fas fa-save"></i> Save entry</button>
+                    <button class="btn" id="clearLogBtn">Clear</button>
+                </div>
+            </div>
+
+            <div class="log-entries" id="logEntriesContainer">
+                <div class="text-muted text-sm" style="padding:1rem 1.25rem;">No entries yet.</div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE: ANALYTICS ===== -->
+        <section class="page" id="page-analytics">
+            <h2 style="font-weight:700;font-size:1.3rem;margin-bottom:0.25rem;">Analytics</h2>
+            <p class="text-muted" style="margin-bottom:1.25rem;">Progress trends and insights.</p>
+
+            <div class="chart-placeholder">
+                <i class="fas fa-chart-simple"></i>
+                <p><strong>Progress over time</strong><br />Daily completion % tracked from your logs.</p>
+                <div style="margin-top:0.75rem;display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
+                    <span class="tag">Day 1: 0%</span>
+                    <span class="tag">Day 2: 12%</span>
+                    <span class="tag">Day 3: 28%</span>
+                    <span class="tag phase">→ builds from your logs</span>
+                </div>
+            </div>
+
+            <div class="insight-grid">
+                <div class="insight-card">
+                    <div class="label">Most active phase</div>
+                    <div class="value" id="mostActivePhase">—</div>
+                </div>
+                <div class="insight-card">
+                    <div class="label">Avg. time / session</div>
+                    <div class="value" id="avgTime">—</div>
+                </div>
+                <div class="insight-card">
+                    <div class="label">Total sessions</div>
+                    <div class="value" id="totalSessions">0</div>
+                </div>
+                <div class="insight-card">
+                    <div class="label">Tests ready</div>
+                    <div class="value" id="testReadyCount">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE: TESTS ===== -->
+        <section class="page" id="page-tests">
+            <h2 style="font-weight:700;font-size:1.3rem;margin-bottom:0.25rem;">Test Readiness</h2>
+            <p class="text-muted" style="margin-bottom:1.25rem;">Each phase has a "Test" — mark them when you can explain it out loud.</p>
+            <div id="testContainer">
+                <!-- rendered by JS -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA
+        // ============================================================
+        const PHASES = [{
+            id: 0,
+            label: 'Phase 0 — Foundations',
+            items: [
+                'REST API: GET/POST/PATCH/DELETE',
+                'JWT: header/payload/signature, stateless',
+                'Express middleware: before route handler',
+                'Foreign keys & normalization',
+                'React: useState, useContext, prop drilling'
+            ],
+            test: 'Explain JWT-based auth vs session cookies — what\'s different and why?'
+        }, {
+            id: 1,
+            label: 'Phase 1 — Backend layered',
+            items: [
+                'app.js: middleware + route mounting order',
+                'Route → middleware → validator → controller → service → DB',
+                'Controllers thin, services hold logic',
+                'config/db.js: connection pool',
+                'middleware/errorHandler.js: central error catch',
+                'middleware/validate.js: express-validator before controller'
+            ],
+            test: 'Trace one full request (assignment.routes.js) out loud, file by file, without code.'
+        }, {
+            id: 2,
+            label: 'Phase 2 — Auth & RBAC',
+            items: [
+                'auth.service.js: password hashing + JWT sign/verify',
+                'middleware/auth.js: authentication (who)',
+                'permission.service.js: authorization (what allowed)',
+                'Why both auth and authz are needed',
+                'registration.routes.js: submit → pending → approve/reject',
+                'UsersPage.tsx: roles/permissions from UI'
+            ],
+            test: 'Explain why "logged in" and "allowed to do this" are different, with a concrete example.'
+        }, {
+            id: 3,
+            label: 'Phase 3 — Core domain entities',
+            items: [
+                'List all entities: Asset, Employee, Dept, Supplier, Location, Model, User',
+                'Draw relationships (foreign keys)',
+                'Why assetModel is separate from asset',
+                'employee.routes.js GET /:id/assets — one-to-many in API'
+            ],
+            test: 'Sketch the ER diagram from memory, then check against real schema.'
+        }, {
+            id: 4,
+            label: 'Phase 4 — Movement lifecycle',
+            items: [
+                'Five movement types: reception, assignment, transfer, return, retirement',
+                'Asset state before/after each movement',
+                'movement.service.js: what happens in DB',
+                'Approve/reject/confirm flow — who can approve, why approval step exists',
+                'pdf.service.js: movement → PDF ticket via pdfkit'
+            ],
+            test: 'Explain full lifecycle of one asset — reception → assignment → transfer → retirement — as a story.'
+        }, {
+            id: 5,
+            label: 'Phase 5 — Frontend architecture',
+            items: [
+                'AuthContext.tsx: state & why above app',
+                'lib/api.ts: JWT attach + 401 handling',
+                'components/ui/: 18 reusable primitives',
+                'layouts/: TopBar, Sidebar, AppShell (dead?)',
+                'TransferPage.tsx: UI + api.ts + backend route'
+            ],
+            test: 'Pick any page and explain which backend route(s) it talks to and why.'
+        }, {
+            id: 6,
+            label: 'Phase 6 — Dashboard & reporting',
+            items: [
+                'dashboard.service.js: aggregations',
+                'DashboardPage.tsx: KPI cards + recent movements',
+                'ReportsPage.tsx: what reports and from what data'
+            ],
+            test: 'Explain what query answers "how many assets assigned vs. in storage" — does real code do that?'
+        }, {
+            id: 7,
+            label: 'Phase 7 — Health-monitoring agents',
+            items: [
+                'Telemetry: CPU, RAM, disk, temp, battery, services',
+                'Edge-side processing vs raw send — tradeoffs',
+                '19 threshold rules — name several',
+                '5 compound bonuses — what makes compound different?',
+                '0–100 score computation',
+                'Async sync: queue, retry, drop?',
+                'telemetry.routes.js / service: agent score → MonitoringPage.tsx'
+            ],
+            test: 'Explain why this is "rule-based" rather than ML-based, and the tradeoff (interpretability vs training data).'
+        }, {
+            id: 8,
+            label: 'Phase 8 — Validation methodology',
+            items: [
+                'Stress tests: CPU sat, MySQL Cartesian, memory exhaustion, service termination',
+                'Per-service penalty isolation — what does it mean?',
+                'Accurate risk classification across 4-device fleet',
+                'Why 4 heterogeneous devices, not 1 — what does heterogeneity validate?'
+            ],
+            test: 'Explain the experiment design as you\'d defend it to an examiner — what were you proving, how did the test prove it?'
+        }, {
+            id: 9,
+            label: 'Phase 9 — Synthesis & pitch-readiness',
+            items: [
+                '30-second pitch: what it does and why, no jargon',
+                '2-minute technical walkthrough: architecture + proudest decisions',
+                'Deep-dive readiness: any page → DB query',
+                'One real weakness or tradeoff you\'d improve'
+            ],
+            test: 'Give the 30-second pitch out loud, then the 2-minute walkthrough.'
+        }];
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let state = {
+            // phaseId -> array of booleans (checked items)
+            checklist: {},
+            // phaseId -> boolean (test passed)
+            tests: {},
+            // daily logs: array of { date, phase, note, time, tags }
+            logs: [],
+        };
+
+        // ============================================================
+        //  PERSISTENCE (localStorage)
+        // ============================================================
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('itamRoadmapState');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.checklist = parsed.checklist || {};
+                    state.tests = parsed.tests || {};
+                    state.logs = parsed.logs || [];
+                }
+            } catch (_) { /* ignore */ }
+            // ensure all phases have arrays
+            PHASES.forEach(p => {
+                if (!state.checklist[p.id]) state.checklist[p.id] = new Array(p.items.length).fill(false);
+                if (state.checklist[p.id].length !== p.items.length) {
+                    state.checklist[p.id] = new Array(p.items.length).fill(false);
+                }
+                if (state.tests[p.id] === undefined) state.tests[p.id] = false;
+            });
+        }
+
+        function saveState() {
+            localStorage.setItem('itamRoadmapState', JSON.stringify({
+                checklist: state.checklist,
+                tests: state.tests,
+                logs: state.logs,
+            }));
+        }
+
+        // ============================================================
+        //  COMPUTED
+        // ============================================================
+        function getTotalItems() {
+            return PHASES.reduce((sum, p) => sum + p.items.length, 0);
+        }
+
+        function getCompletedItems() {
+            let count = 0;
+            PHASES.forEach(p => {
+                const arr = state.checklist[p.id] || [];
+                arr.forEach(v => { if (v) count++; });
+            });
+            return count;
+        }
+
+        function getPhaseProgress(phaseId) {
+            const arr = state.checklist[phaseId] || [];
+            if (arr.length === 0) return 0;
+            return arr.filter(v => v).length / arr.length;
+        }
+
+        function getOverallProgress() {
+            const total = getTotalItems();
+            if (total === 0) return 0;
+            return getCompletedItems() / total;
+        }
+
+        function getTestsPassed() {
+            return PHASES.filter(p => state.tests[p.id] === true).length;
+        }
+
+        function getStreak() {
+            if (state.logs.length === 0) return 0;
+            const dates = state.logs.map(l => l.date).sort();
+            const unique = [...new Set(dates)].sort();
+            if (unique.length === 0) return 0;
+            // count consecutive days ending today or yesterday
+            const today = new Date().toISOString().slice(0, 10);
+            const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+            let streak = 0;
+            let check = today;
+            // check from today backwards
+            while (unique.includes(check)) {
+                streak++;
+                const d = new Date(check);
+                d.setDate(d.getDate() - 1);
+                check = d.toISOString().slice(0, 10);
+            }
+            // if today not logged, try from yesterday
+            if (streak === 0 && unique.includes(yesterday)) {
+                check = yesterday;
+                while (unique.includes(check)) {
+                    streak++;
+                    const d = new Date(check);
+                    d.setDate(d.getDate() - 1);
+                    check = d.toISOString().slice(0, 10);
+                }
+            }
+            return streak;
+        }
+
+        // ============================================================
+        //  RENDER
+        // ============================================================
+        function renderAll() {
+            renderDashboard();
+            renderPhases();
+            renderTests();
+            renderDailyLog();
+            renderAnalytics();
+            renderSidebar();
+            saveState();
+        }
+
+        function renderDashboard() {
+            const total = getTotalItems();
+            const done = getCompletedItems();
+            const pct = getOverallProgress();
+            const tests = getTestsPassed();
+
+            document.getElementById('totalItems').textContent = total;
+            document.getElementById('completedItems').textContent = done;
+            document.getElementById('progressPct').textContent = Math.round(pct * 100) + '%';
+            document.getElementById('testsPassed').textContent = tests;
+            document.getElementById('overallPct').textContent = Math.round(pct * 100) + '%';
+            document.getElementById('overallFill').style.width = (pct * 100) + '%';
+
+            const changeEl = document.getElementById('completionChange');
+            if (done === 0) {
+                changeEl.textContent = '— start checking items';
+                changeEl.className = 'change';
+            } else {
+                changeEl.textContent = `${done} / ${total} done`;
+                changeEl.className = 'change up';
+            }
+
+            // phase progress list
+            const container = document.getElementById('phaseProgressList');
+            container.innerHTML = '';
+            PHASES.forEach(p => {
+                const prog = getPhaseProgress(p.id);
+                const div = document.createElement('div');
+                div.className = 'progress-phase-item';
+                div.innerHTML = `
+                    <span class="phase-label">${p.label.replace(/Phase\s\d+\s—\s/, '')}</span>
+                    <div class="mini-bar"><div class="fill" style="width:${prog*100}%;"></div></div>
+                    <span class="phase-pct">${Math.round(prog*100)}%</span>
+                `;
+                container.appendChild(div);
+            });
+
+            // activity feed
+            const feed = document.getElementById('activityFeed');
+            const logs = state.logs.slice().sort((a, b) => b.date.localeCompare(a.date));
+            if (logs.length === 0) {
+                feed.innerHTML = '<div class="text-muted text-sm" style="padding:0.5rem 0;">No activity logged yet. Start your first daily log!</div>';
+                document.getElementById('activityCount').textContent = '0 entries';
+            } else {
+                feed.innerHTML = '';
+                logs.slice(0, 10).forEach(log => {
+                    const div = document.createElement('div');
+                    div.className = 'activity-item';
+                    const dot = document.createElement('div');
+                    dot.className = 'dot blue';
+                    div.appendChild(dot);
+                    const content = document.createElement('div');
+                    content.className = 'content';
+                    const title = document.createElement('div');
+                    title.className = 'title';
+                    const phaseLabel = PHASES.find(p => p.id === parseInt(log.phase))?.label || 'General';
+                    title.textContent = phaseLabel;
+                    const desc = document.createElement('div');
+                    desc.className = 'desc';
+                    desc.textContent = log.note || '—';
+                    content.appendChild(title);
+                    content.appendChild(desc);
+                    div.appendChild(content);
+                    const time = document.createElement('div');
+                    time.className = 'time';
+                    time.textContent = log.date;
+                    div.appendChild(time);
+                    feed.appendChild(div);
+                });
+                document.getElementById('activityCount').textContent = `${logs.length} entries`;
+            }
+        }
+
+        function renderPhases() {
+            const container = document.getElementById('phaseContainer');
+            container.innerHTML = '';
+            PHASES.forEach(p => {
+                const group = document.createElement('div');
+                group.className = 'checklist-group';
+
+                const arr = state.checklist[p.id] || [];
+                const done = arr.filter(v => v).length;
+                const total = p.items.length;
+
+                const header = document.createElement('div');
+                header.className = 'group-header';
+                header.innerHTML = `
+                    <span>${p.label}</span>
+                    <span class="count">${done}/${total}</span>
+                `;
+                group.appendChild(header);
+
+                p.items.forEach((item, idx) => {
+                    const checked = arr[idx] || false;
+                    const div = document.createElement('div');
+                    div.className = 'checklist-item';
+                    div.dataset.phase = p.id;
+                    div.dataset.idx = idx;
+
+                    const cb = document.createElement('div');
+                    cb.className = `checkbox ${checked ? 'checked' : ''}`;
+                    if (checked) cb.innerHTML = '<i class="fas fa-check"></i>';
+                    div.appendChild(cb);
+
+                    const text = document.createElement('div');
+                    text.className = 'text';
+                    // split item into label + desc if it has a colon
+                    const parts = item.split(':');
+                    if (parts.length > 1) {
+                        text.innerHTML = `
+                            <span class="label">${parts[0].trim()}:</span>
+                            <span class="desc">${parts.slice(1).join(':').trim()}</span>
+                        `;
+                    } else {
+                        text.innerHTML = `<span class="label">${item}</span>`;
+                    }
+                    div.appendChild(text);
+
+                    // test badge if this is the test item? We'll show test badge on the test page only.
+                    group.appendChild(div);
+                });
+
+                container.appendChild(group);
+            });
+
+            // attach event listeners for checkboxes
+            document.querySelectorAll('.checklist-item').forEach(el => {
+                el.addEventListener('click', function(e) {
+                    // ignore clicks on links/buttons inside
+                    const phase = parseInt(this.dataset.phase);
+                    const idx = parseInt(this.dataset.idx);
+                    const arr = state.checklist[phase] || [];
+                    arr[idx] = !arr[idx];
+                    state.checklist[phase] = arr;
+                    renderAll();
+                });
+            });
+
+            const done = getCompletedItems();
+            const total = getTotalItems();
+            document.getElementById('phaseProgressText').textContent = `${done} / ${total}`;
+        }
+
+        function renderTests() {
+            const container = document.getElementById('testContainer');
+            container.innerHTML = '';
+            PHASES.forEach(p => {
+                const passed = state.tests[p.id] || false;
+                const div = document.createElement('div');
+                div.className = 'checklist-item';
+                div.style.cursor = 'pointer';
+                div.dataset.phase = p.id;
+
+                const cb = document.createElement('div');
+                cb.className = `checkbox ${passed ? 'checked' : ''}`;
+                if (passed) cb.innerHTML = '<i class="fas fa-check"></i>';
+                div.appendChild(cb);
+
+                const text = document.createElement('div');
+                text.className = 'text';
+                text.innerHTML = `
+                    <span class="label">${p.label}</span>
+                    <div class="desc"><i class="fas fa-quote-left"></i> ${p.test}</div>
+                `;
+                div.appendChild(text);
+
+                const badge = document.createElement('span');
+                badge.className = `test-badge ${passed ? 'done' : ''}`;
+                badge.textContent = passed ? '✅ Passed' : '📝 Ready?';
+                div.appendChild(badge);
+
+                container.appendChild(div);
+
+                div.addEventListener('click', function() {
+                    const phase = parseInt(this.dataset.phase);
+                    state.tests[phase] = !state.tests[phase];
+                    renderAll();
+                });
+            });
+            document.getElementById('testBadge').textContent = `${getTestsPassed()}/${PHASES.length}`;
+        }
+
+        function renderDailyLog() {
+            const container = document.getElementById('logEntriesContainer');
+            const entries = state.logs.slice().sort((a, b) => b.date.localeCompare(a.date));
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="text-muted text-sm" style="padding:1rem 1.25rem;">No entries yet.</div>';
+                document.getElementById('logBadge').textContent = '0';
+                return;
+            }
+            container.innerHTML = '';
+            entries.forEach(log => {
+                const div = document.createElement('div');
+                div.className = 'log-entry';
+                const dateBadge = document.createElement('span');
+                dateBadge.className = 'date-badge';
+                dateBadge.textContent = log.date;
+                div.appendChild(dateBadge);
+
+                const content = document.createElement('div');
+                content.className = 'entry-content';
+                const title = document.createElement('div');
+                title.className = 'entry-title';
+                const phaseLabel = PHASES.find(p => p.id === parseInt(log.phase))?.label || 'General';
+                title.textContent = phaseLabel;
+                content.appendChild(title);
+
+                if (log.note) {
+                    const note = document.createElement('div');
+                    note.className = 'entry-note';
+                    note.textContent = log.note;
+                    content.appendChild(note);
+                }
+
+                if (log.tags || log.time) {
+                    const tags = document.createElement('div');
+                    tags.className = 'entry-tags';
+                    if (log.time) {
+                        const span = document.createElement('span');
+                        span.textContent = `⏱ ${log.time} min`;
+                        tags.appendChild(span);
+                    }
+                    if (log.tags) {
+                        log.tags.split(',').map(t => t.trim()).filter(Boolean).forEach(t => {
+                            const span = document.createElement('span');
+                            span.textContent = `#${t}`;
+                            tags.appendChild(span);
+                        });
+                    }
+                    content.appendChild(tags);
+                }
+
+                div.appendChild(content);
+
+                const timeEl = document.createElement('span');
+                timeEl.className = 'entry-time';
+                timeEl.textContent = log.date;
+                div.appendChild(timeEl);
+
+                container.appendChild(div);
+            });
+            document.getElementById('logBadge').textContent = entries.length;
+        }
+
+        function renderAnalytics() {
+            const logs = state.logs;
+            const totalSessions = logs.length;
+            document.getElementById('totalSessions').textContent = totalSessions;
+
+            // most active phase
+            const phaseCounts = {};
+            logs.forEach(log => {
+                const pid = parseInt(log.phase);
+                if (!isNaN(pid)) {
+                    phaseCounts[pid] = (phaseCounts[pid] || 0) + 1;
+                }
+            });
+            let most = '—';
+            let maxCount = 0;
+            for (const [pid, count] of Object.entries(phaseCounts)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    const p = PHASES.find(p => p.id === parseInt(pid));
+                    if (p) most = p.label.replace(/Phase\s\d+\s—\s/, '');
+                }
+            }
+            document.getElementById('mostActivePhase').textContent = most;
+
+            // avg time
+            const times = logs.map(l => parseInt(l.time)).filter(v => !isNaN(v) && v > 0);
+            if (times.length > 0) {
+                const avg = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
+                document.getElementById('avgTime').textContent = `${avg} min`;
+            } else {
+                document.getElementById('avgTime').textContent = '—';
+            }
+
+            document.getElementById('testReadyCount').textContent = getTestsPassed();
+        }
+
+        function renderSidebar() {
+            const pct = Math.round(getOverallProgress() * 100);
+            document.getElementById('overallBadge').textContent = pct + '%';
+            const done = getCompletedItems();
+            const total = getTotalItems();
+            document.getElementById('phaseBadge').textContent = `${done}/${total}`;
+            document.getElementById('testBadge').textContent = `${getTestsPassed()}/${PHASES.length}`;
+            document.getElementById('streakDisplay').textContent = `${getStreak()}-day streak`;
+        }
+
+        // ============================================================
+        //  NAVIGATION
+        // ============================================================
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.sidebar-nav .nav-item').forEach(el => el.classList.remove('active'));
+            const pageEl = document.getElementById(`page-${pageId}`);
+            if (pageEl) pageEl.classList.add('active');
+            const navEl = document.querySelector(`.sidebar-nav .nav-item[data-page="${pageId}"]`);
+            if (navEl) navEl.classList.add('active');
+
+            const titles = {
+                dashboard: ['Dashboard', 'Overview of your ITAM mastery progress'],
+                phases: ['Phases', 'Checklist breakdown by phase'],
+                daily: ['Daily Log', 'Track your daily work sessions'],
+                analytics: ['Analytics', 'Progress trends and insights'],
+                tests: ['Test Readiness', 'Mark tests when you can explain them out loud'],
+            };
+            const [title, sub] = titles[pageId] || ['', ''];
+            document.getElementById('pageTitle').textContent = title;
+            document.getElementById('pageSub').textContent = sub;
+        }
+
+        document.querySelectorAll('.sidebar-nav .nav-item').forEach(el => {
+            el.addEventListener('click', function() {
+                const page = this.dataset.page;
+                navigateTo(page);
+                // close mobile sidebar
+                document.getElementById('sidebar').classList.remove('open');
+                document.getElementById('sidebarOverlay').classList.remove('open');
+            });
+        });
+
+        // ============================================================
+        //  DAILY LOG FORM
+        // ============================================================
+        document.getElementById('saveLogBtn').addEventListener('click', function() {
+            const date = document.getElementById('logDate').value;
+            const phase = document.getElementById('logPhase').value;
+            const note = document.getElementById('logNote').value.trim();
+            const time = document.getElementById('logTime').value.trim();
+            const tags = document.getElementById('logTags').value.trim();
+
+            if (!date) {
+                alert('Please select a date.');
+                return;
+            }
+            if (!note && !time) {
+                alert('Please add a note or time spent.');
+                return;
+            }
+
+            state.logs.push({
+                date: date,
+                phase: phase || '',
+                note: note || '',
+                time: time ? parseInt(time) : 0,
+                tags: tags || '',
+            });
+
+            // clear form
+            document.getElementById('logNote').value = '';
+            document.getElementById('logTime').value = '';
+            document.getElementById('logTags').value = '';
+            document.getElementById('logPhase').value = '';
+
+            renderAll();
+            // switch to daily page to show entry
+            navigateTo('daily');
+        });
+
+        document.getElementById('clearLogBtn').addEventListener('click', function() {
+            document.getElementById('logNote').value = '';
+            document.getElementById('logTime').value = '';
+            document.getElementById('logTags').value = '';
+            document.getElementById('logPhase').value = '';
+        });
+
+        document.getElementById('quickLogBtn').addEventListener('click', function() {
+            navigateTo('daily');
+            // set date to today
+            const today = new Date().toISOString().slice(0, 10);
+            document.getElementById('logDate').value = today;
+        });
+
+        // ============================================================
+        //  MOBILE MENU
+        // ============================================================
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
+        });
+        document.getElementById('sidebarOverlay').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.remove('open');
+            this.classList.remove('open');
+        });
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        function init() {
+            // set today's date in header
+            const today = new Date().toISOString().slice(0, 10);
+            document.getElementById('todayDisplay').textContent = today;
+            document.getElementById('logDate').value = today;
+
+            loadState();
+            renderAll();
+            navigateTo('dashboard');
+        }
+
+        init();
+    </script>
+</body>
+</html>
